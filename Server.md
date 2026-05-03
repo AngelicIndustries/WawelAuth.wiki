@@ -4,4 +4,4 @@ It provides an admin web UI to manage Wawel Auth configuration, as well as `serv
 The following conditions have to be met for the server module to run:
 * The server module ha to be enabled in `server.json` (`wawelAuthEnabled=true`)
 * The server must be in online mode
-* [`publicBaseUrl`](/publicBaseUrl) must be configured
+* [`publicBaseUrl`](publicBaseUrl) must be configured
