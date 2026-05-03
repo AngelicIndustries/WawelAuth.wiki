@@ -90,3 +90,11 @@ Different texture size and dimension related settings. Contains the following fi
 > [!TIP]
 > Using an environment variable is recommended in a real setup.
 
+# Scoped Commands
+Player-list management commands that need unambiguous identity are provider-scoped with Wawel Auth: `/command player@provider`.
+
+Example: `/op player@elyby`
+
+`local`, `localauth`, `wawelauth`, or `self` are valid local account aliases.
+
+
