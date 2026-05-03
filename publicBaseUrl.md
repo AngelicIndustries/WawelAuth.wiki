@@ -11,7 +11,7 @@ The following variables are appended to it, in order to expose different service
 * `publicPagePath`: Public website of the server.
 * `publicInfoApiPath`: URL that exposes live information for the public website (like the player count).
 
-The admin web UI is accessible under the following url: `<publicBaseUrl>/admin`.
+The [admin web UI](Admin-Panel) is accessible under the following url: `<publicBaseUrl>/admin`.
 
 > [!TIP]
 > When `publicBaseUrl` is configured, Wawel Auth automatically adds the host from the effective API root to `skinDomains` at runtime.
