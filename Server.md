@@ -1,5 +1,5 @@
 The Wawel Auth server module allows to configure accepted auth providers, and also to self-host a provider on the local game server.
-It provides an admin web UI to manage Wawel Auth configuration, as well as `server.properties`. It also provides a configurable public static website.
+It provides an admin web UI to manage Wawel Auth configuration, as well as `server.properties`. It also provides a configurable public website.
 
 The following conditions have to be met for the server module to run:
 * The server module ha to be enabled in `server.json` (`wawelAuthEnabled=true`)
@@ -18,7 +18,7 @@ For example, if `publicBaseUrl = "play.example.com:25565"` and `apiRoot = "auth"
 
 ## `publicPagePath`
 
-`publicPagePath` is the mount path of the [public static website](Static-Site) served by Wawel Auth.
+`publicPagePath` is the mount path of the [public website](Public-Site) served by Wawel Auth.
 
 If it is set to `/`, the website is served from the root of the public HTTP server. If it is set to something like `/info`, the website moves there instead, if you wish to keep the root path free for something else.
 
