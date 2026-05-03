@@ -30,5 +30,5 @@ By default, it is a relative path, so it is resolved under `publicPagePath`. For
 
 Set `publicInfoApiPath` to an empty string to disable it.
 
-> [!IMPORTANT]
+> [!CAUTION]
 > Make sure that `apiRoot` and `publicPagePath` do not conflict.
