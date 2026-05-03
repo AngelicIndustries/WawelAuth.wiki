@@ -9,6 +9,7 @@ Example: `play.example.com:25565`
 The following variables are appended to it, in order to expose different services:
 * `apiRoot`: API paths used by the Yggdrasil protocol.
 * `publicPagePath`: Public website of the server.
+* `publicInfoApiPath`: URL that exposes live information for the public website (like the player count).
 
 The admin web UI is accessible under the following url: `<publicBaseUrl>/admin`.
 
