@@ -1,5 +1,5 @@
 The Wawel Auth server module allows to configure accepted auth providers, and also to self-host a provider on the local game server.
-It provides an admin web UI to manage Wawel Auth configuration, as well as `server.properties`. It also provides a configurable public website.
+It provides an [admin web UI](Admin-Panel) to manage Wawel Auth configuration, as well as `server.properties`. It also provides a configurable public website.
 
 The following conditions have to be met for the server module to run:
 * The server module ha to be enabled in `server.json` (`wawelAuthEnabled=true`)
