@@ -6,7 +6,7 @@ The following conditions have to be met for the server module to run:
 * The server must be in online mode
 * [`publicBaseUrl`](publicBaseUrl) must be configured
 
-Once [`publicBaseUrl`](publicBaseUrl) is configured, the rest of Wawel Auth's public HTTP layout is controlled by a small set of path settings. These decide where the auth API is mounted, where the public website is served, and where the website reads public server information from.
+The remaining configuration options documentation follows:
 
 ## `apiRoot`
 
@@ -32,3 +32,25 @@ Set `publicInfoApiPath` to an empty string to disable it.
 
 > [!CAUTION]
 > Make sure that `apiRoot` and `publicPagePath` do not conflict.
+
+## `server-address`
+
+This is the game server address used by clients. Used only for the public page info for now.
+
+## `skinDomains`
+
+`skinDomains` is the list of domains from which clients should accept texture URLs.
+
+If your local Wawel Auth provider serves skins or capes, the domain used for those texture URLs must be allowed here, otherwise clients may reject them. In most setups, you only need the server's own host, and when [`publicBaseUrl`](publicBaseUrl) is configured, Wawel Auth automatically adds the effective API root host to `skinDomains` at runtime. You can also add extra domains manually, for example if textures are served from a separate CDN. Use domain names only, not full URLs.
+
+## `meta`
+
+`meta` contains public-facing metadata used by Wawel Auth when presenting the server to users and tools. It controls the displayed implementation name, optional homepage link, optional registration link, and the public description shown on the bundled website. It also contributes metadata to the Yggdrasil API root response. The available fields are `implementationName`, `serverHomepage`, `serverRegister`, and `publicDescription`. `implementationVersion` is taken from the mod version.
+
+## `features`
+
+`features` groups provider feature flags. The available fields are `legacySkinApi`, `noMojangNamespace`, and `usernameCheck`.
+
+At the moment, only `usernameCheck` changes server behavior: when enabled, local usernames are validated against `registration.playerNameRegex` during registration and local account creation. `legacySkinApi` and `noMojangNamespace` are currently metadata-only flags exposed by the provider, and toggling them does not change Wawel Auth's actual server behavior.
+
+
