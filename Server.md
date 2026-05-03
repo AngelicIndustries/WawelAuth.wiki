@@ -18,13 +18,13 @@ For example, if `publicBaseUrl = "play.example.com:25565"` and `apiRoot = "auth"
 
 ## `publicPagePath`
 
-`publicPagePath` is the mount path of the [public static website](Static Site) served by Wawel Auth.
+`publicPagePath` is the mount path of the [public static website](Static-Site) served by Wawel Auth.
 
 If it is set to `/`, the website is served from the root of the public HTTP server. If it is set to something like `/info`, the website moves there instead, if you wish to keep the root path free for something else.
 
 ## `publicInfoApiPath`
 
-`publicInfoApiPath` is the path of the [public JSON endpoint](JSON API) used by the bundled landing page to display server information.
+`publicInfoApiPath` is the path of the [public JSON endpoint](JSON-API) used by the bundled landing page to display server information.
 
 By default, it is a relative path, so it is resolved under `publicPagePath`. For example, with `publicPagePath = "/"` and `publicInfoApiPath = "__server-info"`, the endpoint is served at `/__server-info`. If `publicPagePath = "/info"`, the same setting becomes `/info/__server-info`.
 
