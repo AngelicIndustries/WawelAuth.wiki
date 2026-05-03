@@ -51,6 +51,42 @@ If your local Wawel Auth provider serves skins or capes, the domain used for tho
 
 `features` groups provider feature flags. The available fields are `legacySkinApi`, `noMojangNamespace`, and `usernameCheck`.
 
-At the moment, only `usernameCheck` changes server behavior: when enabled, local usernames are validated against `registration.playerNameRegex` during registration and local account creation. `legacySkinApi` and `noMojangNamespace` are currently metadata-only flags exposed by the provider, and toggling them does not change Wawel Auth's actual server behavior.
+At the moment, only `usernameCheck` changes server behavior: when enabled, local usernames are validated against `registration.playerNameRegex` during registration and local account creation. `legacySkinApi` and `noMojangNamespace` are currently metadata-only flags used by Yggrdasil/authlib API consumers.
 
+## `registration`
+
+`registration` controls who can create local Wawel Auth accounts and what defaults newly created local profiles receive. The main field is `policy`, which can be `OPEN`, `INVITE_ONLY`, or `CLOSED`. `playerNameRegex` defines the allowed username pattern for local registration when `features.usernameCheck` is enabled. `defaultUploadableTextures` defines which texture types local accounts are allowed to upload. Allowrd options: `skin` and `cape`.
+
+## `invites`
+
+Currently only holds one config option concerning invites: `invites.defaultUses`. Defines how many times an invite can be used to create a local account.
+
+## `textures`
+
+Different texture size and dimension related settings. Contains the following fields:
+* `maxSkinWidth`, `maxSkinHeight`
+* `maxCapeWidth`, `maxCapeHeight`
+* `maxFileSizeBytes` (handles skins, non-animated capes, and elytras)
+* `allowElytra` (this is currently not implemented)
+* `allowAnimatedCapes`
+* `maxCapeFrameCount`
+* `maxAnimatedCapeFileSizeBytes`
+
+> [!NOTE]
+> Despite setting high limits in this section, files larger than `http.maxContentLengthBytes` will still be rejected.
+
+## `tokens`
+* `tokens.maxPerUser`: Maximum number of active access tokens a single user may hold at once. An access token is created for a client on login, for example in a launcher.
+* `tokens.sessionTimeoutMs`: Time window in which the server has to verify a join session, in milliseconds.
+
+## `http`
+
+`http` contains basic limits for Wawel Auth's HTTP server. `readTimeoutSeconds` controls how long an HTTP connection may sit idle while a request is being read, and `maxContentLengthBytes` limits the maximum HTTP request body size.
+
+## `admin`
+
+`admin` controls the built-in admin panel and its authentication. `enabled` turns the `/admin` UI and `/api/wawelauth/admin/*` endpoints on or off, `token` or `tokenEnvVar` provide the login secret, and `sessionTtlMs` controls how long an authenticated admin web session remains valid. 
+
+> [!TIP]
+> Using an environment variable is recommended in a real setup.
 
