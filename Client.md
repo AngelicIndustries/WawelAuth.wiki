@@ -15,6 +15,10 @@ It allows to keep multiple accounts, connect to multiple auth providers simultan
 <img width="109" height="49" alt="image" src="https://github.com/user-attachments/assets/e7b51fcb-7b98-4e16-b106-b621cd234275" />
 The account manager can be opened from the `Auth` button in the multiplayer screen. A keybind is also available, but is unbound by default.
 
+> [!TIP]
+> On modern java, you can drag and drop skin files.
+<img width="502" height="197" alt="image" src="https://github.com/user-attachments/assets/9da44f93-3db5-4e9b-be5f-26be5d34cf6f" />
+
 ## Providers
 
 Built-in providers available by default:
