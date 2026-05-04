@@ -1,5 +1,7 @@
 Wawel Auth provides a built-in admin web UI for server administration.
 
+<img width="3010" height="1794" alt="image" src="https://github.com/user-attachments/assets/e7eca700-dad1-42b5-a69a-222bed231a2a" />
+
 When enabled, it is available at:
 * `<publicBaseUrl>/admin`
 
