@@ -81,11 +81,20 @@ Different texture size and dimension related settings. Contains the following fi
 
 ## `http`
 
-`http` contains basic limits for Wawel Auth's HTTP server. `readTimeoutSeconds` controls how long an HTTP connection may sit idle while a request is being read, and `maxContentLengthBytes` limits the maximum HTTP request body size.
+`http` contains transport settings and limits for Wawel Auth's HTTP server.
+
+* `httpsEnabled`: Enables HTTPS on the unified Minecraft/HTTP port. Default: `true`.
+* `readTimeoutSeconds`: Controls how long a plain HTTP connection may sit idle while a request is being read.
+* `tlsHandshakeTimeoutSeconds`: Controls how long a same-port HTTPS connection may spend in the TLS handshake.
+* `maxContentLengthBytes`: Limits the maximum HTTP request body size.
+
+These settings only apply after Wawel Auth detects HTTP or HTTPS traffic. The Minecraft protocol branch keeps the normal Minecraft networking behavior.
 
 ## `admin`
 
-`admin` controls the built-in admin panel and its authentication. `enabled` turns the `/admin` UI and `/api/wawelauth/admin/*` endpoints on or off, `token` or `tokenEnvVar` provide the login secret, and `sessionTtlMs` controls how long an authenticated admin web session remains valid. 
+`admin` controls the built-in admin panel and its authentication. `enabled` turns the `/admin` UI and `/api/wawelauth/admin/*` endpoints on or off, `token` or `tokenEnvVar` provide the login secret, and `sessionTtlMs` controls how long an authenticated admin web session remains valid.
+
+Admin login and authenticated admin API calls require HTTPS. Same-port HTTPS is controlled by `http.httpsEnabled`.
 
 > [!TIP]
 > Using an environment variable is recommended in a real setup.
@@ -96,5 +105,4 @@ Player-list management commands that need unambiguous identity are provider-scop
 Example: `/op player@elyby`
 
 `local`, `localauth`, `wawelauth`, or `self` are valid local account aliases.
-
 

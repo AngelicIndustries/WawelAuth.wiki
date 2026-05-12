@@ -3,7 +3,8 @@ Wawel Auth provides a built-in admin web UI for server administration.
 <img width="1000" height="596" alt="image" src="https://github.com/user-attachments/assets/e7eca700-dad1-42b5-a69a-222bed231a2a" />
 
 When enabled, it is available at:
-* `<publicBaseUrl>/admin`
+* `https://your-host:your-port/admin` when `server.http.httpsEnabled=true` (default)
+* `<publicBaseUrl>/admin` for bootstrap/status only, if `publicBaseUrl` uses plain HTTP
 
 The admin panel is enabled/disabled by `server.admin.enabled` (`server.json`).
 
@@ -13,10 +14,27 @@ The admin login token is resolved in this order:
 
 The default environment variable name is `WAWELAUTH_ADMIN_TOKEN`.
 
-If the request is not detected as HTTPS, the login payload must be encrypted with the server's RSA public key before being sent. The bundled admin UI handles this automatically.
+Admin login and authenticated admin API calls require HTTPS. Plain HTTP can load the UI and bootstrap/status data, but it cannot log in or use admin actions.
 
 > [!NOTE]
-> Your browser might not support the required crypto libraries, if http mode is used.
+> If HTTPS is terminated by nginx or another reverse proxy, proxy to Wawel Auth from loopback. Forwarded HTTPS headers are ignored for non-loopback clients.
+
+## Same-port HTTPS
+
+Wawel Auth can accept HTTPS on the same port as Minecraft and plain HTTP.
+
+This is controlled by `server.http.httpsEnabled` and is enabled by default.
+
+The generated admin URL is:
+* `https://<publicBaseUrl host and port>/admin`
+
+Same-port HTTPS uses a self-signed certificate generated in:
+* `config/wawelauth/data/https-cert.der`
+* `config/wawelauth/data/https-private.der`
+
+The browser will warn about the certificate. Verify the SHA-256 fingerprint shown by the admin page or printed in the server log before accepting it.
+
+The certificate includes hosts from `publicBaseUrl`, the effective API root, `serverAddress`, `localhost`, `127.0.0.1`, and `::1` when it is generated. If those hosts change later, delete both HTTPS certificate files and restart the server to regenerate them.
 
 ## Management capabilities
 

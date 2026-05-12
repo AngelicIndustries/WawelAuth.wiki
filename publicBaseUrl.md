@@ -11,10 +11,18 @@ The following variables are appended to it, in order to expose different service
 * `publicPagePath`: Public website of the server.
 * `publicInfoApiPath`: URL that exposes live information for the public website (like the player count).
 
-The [admin web UI](Admin-Panel) is accessible under the following url: `<publicBaseUrl>/admin`.
+The [admin web UI](Admin-Panel) is mounted at `/admin`.
+
+For login, use the HTTPS form of the same host and port:
+* `https://your-host:your-port/admin`
+
+If `publicBaseUrl` uses plain HTTP, `<publicBaseUrl>/admin` can still load the UI and bootstrap/status data, but admin login requires HTTPS.
 
 > [!TIP]
 > When `publicBaseUrl` is configured, Wawel Auth automatically adds the host from the effective API root to `skinDomains` at runtime.
+
+> [!NOTE]
+> Same-port HTTPS works with IP-only hosts too. The certificate is self-signed, so verify its SHA-256 fingerprint when accepting the browser warning.
 
 > [!NOTE]
 > For CI smoke tests only (GT:NH buildscript CI), missing `publicBaseUrl` is bypassed when `WAWELAUTH_CI` or `GITHUB_ACTIONS` is truthy.
