@@ -69,9 +69,6 @@ A minimal set of settings that make sense to be kept local can be found in `conf
 
 If `local.json` sets `useOsConfigDir=false`, all client data is kept locally.
 
-> [!NOTE]
-> Local Wawel Auth accounts, and providers are strictly tied to server entries in `servers.dat`. This is intended and simplifies the implementation a lot.
-
 The main client-side files are:
 * `local.json` (local, as name implies)
 * `client.json` (shared by default)
