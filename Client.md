@@ -90,10 +90,13 @@ The available fields are:
 * `disableSkinUpload`
 * `disableCapeUpload`
 * `disableTextureReset`
+* `disableCredentials`
 
 `defaultProvider` is the name of the auth provider auto-selected when no provider is already selected.
 
-The `disable*` fields are regex lists matched against provider name or API root. They are meant to hide skin-management actions for providers that do not support them cleanly. These are cosmetic UI restrictions, not hard security rules.
+The `disable*` fields are regex lists matched against provider name or API root. They are meant to hide provider actions that are known not to work cleanly. These are cosmetic UI restrictions, not hard security rules.
+
+`disableCredentials` hides the credential management button for matching providers. By default it matches Mojang, Ely.by, and LittleSkin.
 
 ### `skinlayers.json`
 
