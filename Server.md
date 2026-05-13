@@ -79,6 +79,16 @@ Different texture size and dimension related settings. Contains the following fi
 * `tokens.maxPerUser`: Maximum number of active access tokens a single user may hold at once. An access token is created for a client on login, for example in a launcher.
 * `tokens.sessionTimeoutMs`: Time window in which the server has to verify a join session, in milliseconds.
 
+## `rateLimits`
+
+`rateLimits` controls app-level limits for public authentication endpoints. This is separate from nginx or firewall rate limiting and still applies when Wawel Auth is reached directly.
+
+* `enabled`: Enables or disables Wawel Auth rate limiting.
+* `adminLoginAttempts` and `adminLoginWindowSeconds`: Failed admin login attempts per client IP.
+* `passwordIpAttempts`, `passwordSubjectAttempts`, and `passwordWindowSeconds`: Failed password checks per client IP and per account.
+* `tokenIpAttempts` and `tokenWindowSeconds`: Token refresh/validate/invalidate requests per client IP.
+* `registrationIpAttempts`, `registrationSubjectAttempts`, and `registrationWindowSeconds`: Registration attempts per client IP and per username.
+
 ## `http`
 
 `http` contains transport settings and limits for Wawel Auth's HTTP server.
@@ -105,4 +115,3 @@ Player-list management commands that need unambiguous identity are provider-scop
 Example: `/op player@elyby`
 
 `local`, `localauth`, `wawelauth`, or `self` are valid local account aliases.
-
