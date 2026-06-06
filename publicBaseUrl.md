@@ -21,6 +21,9 @@ If `publicBaseUrl` uses plain HTTP, `<publicBaseUrl>/admin` can still load the U
 > [!TIP]
 > When `publicBaseUrl` is configured, Wawel Auth automatically adds the host from the effective API root to `skinDomains` at runtime.
 
+> [!TIP]
+> Use `http://localhost:25565` for a local testing setup.
+
 > [!NOTE]
 > Same-port HTTPS works with IP-only hosts too. The certificate is self-signed, so verify its SHA-256 fingerprint when accepting the browser warning.
 
