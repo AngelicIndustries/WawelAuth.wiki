@@ -6,6 +6,9 @@ The following conditions have to be met for the server module to run:
 * The server must be in online mode
 * [`publicBaseUrl`](publicBaseUrl) must be configured
 
+> [!NOTE]
+> On IPv6-only hosts, add `-Djava.net.preferIPv6Addresses=true` to the server JVM arguments. Java prefers IPv4 addresses by default, so outbound requests to auth providers will fail even when the providers are reachable over IPv6.
+
 The remaining configuration options documentation follows:
 
 ## `apiRoot`
