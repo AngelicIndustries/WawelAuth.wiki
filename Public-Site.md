@@ -6,6 +6,8 @@ config/wawelauth/public-page/
 
 This site is served by the same HTTP server as the auth API and the admin UI.
 
+When same-port HTTPS is enabled (`http.httpsEnabled`), the public site is served using the [HTTPS certificate](Admin-Panel) stored at `config/wawelauth/data/https-cert.der` and `config/wawelauth/data/https-private.der`. This certificate keypair only secures the HTTPS transport and is not related to the [server's signing keypair](Server).
+
 ## How it works
 
 The public site is mounted under `publicPagePath` (`server.json`).

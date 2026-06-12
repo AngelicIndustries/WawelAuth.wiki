@@ -109,6 +109,12 @@ Admin login and authenticated admin API calls require HTTPS. Same-port HTTPS is 
 > [!TIP]
 > Using an environment variable is recommended in a real setup.
 
+# Server Keypair
+
+When the local provider runs for the first time, Wawel Auth generates an RSA-4096 keypair and stores it as `config/wawelauth/data/private.der` and `config/wawelauth/data/public.der` (the private key is restricted to owner-only permissions on POSIX systems). The private key signs profile properties such as textures, and the public key is published in the Yggdrasil API root response as `signaturePublickey`, so clients can verify those signatures. This keypair is separate from the [HTTPS certificate](Admin-Panel) used by the admin web UI. If one of the two key files goes missing or becomes unreadable, the server refuses to start; delete both files to regenerate a fresh keypair.
+
+Rotating the keypair affects clients. Wawel Auth clients identify a server's local provider by its public key fingerprint, not its address, so after a rotation the server shows up as a new, untrusted provider: players have to trust it again, and a fresh provider entry is created on the client while existing accounts stay bound to the old one.
+
 # Scoped Commands
 Player-list management commands that need unambiguous identity are provider-scoped with Wawel Auth: `/command player@provider`.
 
