@@ -17,7 +17,8 @@ The account manager can be opened from the `Auth` button in the multiplayer scre
 
 > [!TIP]
 > On modern Java, skin and cape files can be dragged and dropped.
-<img width="502" height="197" alt="image" src="https://github.com/user-attachments/assets/9da44f93-3db5-4e9b-be5f-26be5d34cf6f" />
+
+<img width="500" height="195" alt="image" src="https://github.com/user-attachments/assets/6898bcd8-7f55-47df-b1a4-662f5680bfef" />
 
 ## Providers
 
