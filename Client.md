@@ -65,7 +65,9 @@ Stale bindings are cleaned automatically if the linked account no longer exists.
 
 To bind an account to a server, manage local accounts (if applicable), or set a server proxy, use the little castle icon for the target server. Shift-clicking the castle on a Wawel Auth-enabled server jumps directly to that server's local provider in the regular account manager:
 <img width="35" height="35" alt="image" src="https://github.com/user-attachments/assets/8004e87e-6b77-42ac-972d-c365001e75d0" />
-<img width="652" height="466" alt="image" src="https://github.com/user-attachments/assets/827a4559-e818-4c9c-bb70-584c104933d1" />
+
+<img width="850" height="546" alt="image" src="https://github.com/user-attachments/assets/d5f70f19-5563-475e-9b1d-4663027bac64" />
+
 
 By default, accounts and most of the client configuration live in a folder outside of the Minecraft installation, shared between all instances. The shared folder can be opened with this button:
 <img width="46" height="43" alt="image" src="https://github.com/user-attachments/assets/78fb7da0-7f19-4fbe-9ee1-6bb6a3a7cc55" />
