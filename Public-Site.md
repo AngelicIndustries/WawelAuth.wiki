@@ -4,6 +4,8 @@ Wawel Auth can serve a public static website from:
 config/wawelauth/public-page/
 ```
 
+<img width="1000" height="653" alt="image" src="https://github.com/user-attachments/assets/34e42313-3fd2-48f3-bbc2-4daaac403998" />
+
 This site is served by the same HTTP server as the auth API and the admin UI.
 
 When same-port HTTPS is enabled (`http.httpsEnabled`), the public site is served using the [HTTPS certificate](Admin-Panel) stored at `config/wawelauth/data/https-cert.der` and `config/wawelauth/data/https-private.der`. This certificate keypair only secures the HTTPS transport and is not related to the [server's signing keypair](Server).
