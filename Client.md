@@ -7,7 +7,7 @@ List of the latter:
 
 It allows to keep multiple accounts, connect to multiple auth providers simultaneously, and render modern skins, animated capes, and 3D skin layers.
 
-<img width="850" height="479" alt="image" src="https://github.com/user-attachments/assets/ffbe5c6a-9bff-4040-9d5a-43d64366dedd" />
+<img width="850" height="546" alt="image" src="https://github.com/user-attachments/assets/8cef9bf4-7940-48ea-88d2-bca3b671768e" />
 
 > [!NOTE]
 > Besides UniMixins and FentLib, client Wawel Auth also depends on ModularUI2.
