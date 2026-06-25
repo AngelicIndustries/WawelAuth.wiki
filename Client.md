@@ -16,7 +16,7 @@ It allows to keep multiple accounts, connect to multiple auth providers simultan
 The account manager can be opened from the `Auth` button in the multiplayer screen. A keybind is also available, but is unbound by default.
 
 > [!TIP]
-> On modern java, you can drag and drop skin files.
+> On modern Java, skin and cape files can be dragged and dropped.
 <img width="502" height="197" alt="image" src="https://github.com/user-attachments/assets/9da44f93-3db5-4e9b-be5f-26be5d34cf6f" />
 
 ## Providers
@@ -25,9 +25,10 @@ Built-in providers available by default:
 * Microsoft
 * Ely.by
 * LittleSkin
-* Offline Account
+* Offline
 
-Those can not be modified or removed, but a proxy can be configured for each of them.
+These entries cannot be removed from the account manager, but a proxy can be configured for each of them.
+Remote built-in provider definitions are seeded to `default-providers/*.json` in the active client data config directory (`microsoft.json`, `elyby.json`, `littleskin.json`). With shared client data enabled, this directory is shared between instances. If `local.json` sets `useOsConfigDir=false`, it lives under `config/wawelauth/default-providers/` instead. Edit those files and restart the client to change auth/session/services endpoints, Microsoft login endpoints, skin domains, or provider public keys. This is mainly useful if a future provider-side endpoint change needs to be handled before a Wawel Auth update is available.
 <img width="620" height="459" alt="image" src="https://github.com/user-attachments/assets/4fafd4be-f2b9-4b31-969f-e3d0fea27405" />
 
 Microsoft only supports OAuth login. Ely.by and LittleSkin support username/password login, and OAuth as well.
@@ -36,27 +37,35 @@ Microsoft only supports OAuth login. Ely.by and LittleSkin support username/pass
 
 Any Yggdrasil / authlib-injector provider can also be added manually by URL.
 
-If a server advertises local Wawel Auth support, the `Manage Local Auth...` button is the quickest way to trust and use that server's local provider. The same server can also be added manually as a normal provider if desired.
+If a server advertises local Wawel Auth support, the `Manage Local Auth...` button opens the regular account manager focused on that server's local provider. `Trust & Refresh` trusts the server's advertised auth key and updates saved provider metadata after the server changes address, certificate, or public provider information. Local providers also expose their public key fingerprint, which can be verified against a fingerprint published by the server owner through a trusted channel. The same server can also be added manually as a normal provider if desired.
 
 ## Accounts
 
 Each provider can store any amount of accounts.
 
-`Offline Account` is a special built-in provider. It does not authenticate against a remote service, and uses the vanilla offline UUID for the chosen name. A skin and cape can still be set for it.
+`Offline` is a special built-in provider. It does not authenticate against a remote service, and uses the vanilla offline UUID for the chosen name. A skin and cape can still be set for it.
+
+### Launcher session import
+
+On startup, Wawel Auth can detect the account supplied by the launcher and offer to import it into the account manager.
+
+Imported launcher accounts only contain the current launcher access token. They cannot be refreshed by Wawel Auth because the launcher does not provide a refresh token to the mod. When the launcher issues a new usable session later, Wawel Auth can re-sync the imported account from that session.
+
+Choosing `Don't ask again` for a detected launcher account stores that suppression in `launcher_import_suppression.json`.
 
 ## Per-server account bindings
 
 Wawel Auth can remember which account should be used for a specific multiplayer server entry.
 
-These bindings are stored with the server entry itself, so different servers can automatically use different accounts. If no explicit binding exists and the server advertises exactly one matching provider among your saved accounts, Wawel Auth will auto-choose that account for that connection without saving a permanent binding.
+These bindings are stored with the server entry itself, so different servers can automatically use different accounts. If no explicit binding exists and the server advertises exactly one matching provider among the saved accounts, Wawel Auth will auto-choose that account for that connection without saving a permanent binding.
 
 Stale bindings are cleaned automatically if the linked account no longer exists.
 
-To bind an account to a server, manage local accounts (if applicable), and set a server proxy, click on the little castle icon for the server of your choice: 
+To bind an account to a server, manage local accounts (if applicable), or set a server proxy, use the little castle icon for the target server. Shift-clicking the castle on a Wawel Auth-enabled server jumps directly to that server's local provider in the regular account manager:
 <img width="35" height="35" alt="image" src="https://github.com/user-attachments/assets/8004e87e-6b77-42ac-972d-c365001e75d0" />
 <img width="652" height="466" alt="image" src="https://github.com/user-attachments/assets/827a4559-e818-4c9c-bb70-584c104933d1" />
 
-By default, accounts and most of the client configuration live in a folder outside of your Minecraft installation, shared between all instances. Configure your accounts once, use them everywhere. You can easily access the shared folder using this button: 
+By default, accounts and most of the client configuration live in a folder outside of the Minecraft installation, shared between all instances. The shared folder can be opened with this button:
 <img width="46" height="43" alt="image" src="https://github.com/user-attachments/assets/78fb7da0-7f19-4fbe-9ee1-6bb6a3a7cc55" />
 
 ## Files and configuration
@@ -71,9 +80,10 @@ If `local.json` sets `useOsConfigDir=false`, all client data is kept locally.
 
 The main client-side files are:
 * `local.json` (local, as name implies)
-* `client.json` (shared by default)
-* `skinlayers.json` (shared by default)
+* `default-providers/*.json` (shared by default)
 * `accounts.db` (shared by default)
+* `launcher_import_suppression.json` (shared by default)
+* `config/wawelauth/wawelauth.cfg` (local Minecraft config)
 
 ### `local.json`
 
@@ -81,11 +91,11 @@ Contains the following fields:
 * `debugMode`: enables verbose client-side logging.
 * `useOsConfigDir`
 
-### `client.json`
+### `config/wawelauth/wawelauth.cfg`
 
-`client.json` controls client-side provider defaults and cosmetic UI restrictions.
+Client UI and rendering options are stored in `config/wawelauth/wawelauth.cfg`.
 
-The available fields are:
+The `client` category controls account manager provider defaults and cosmetic provider action restrictions:
 * `defaultProvider`
 * `disableSkinUpload`
 * `disableCapeUpload`
@@ -98,14 +108,7 @@ The `disable*` fields are regex lists matched against provider name or API root.
 
 `disableCredentials` hides the credential management button for matching providers. By default it matches Mojang, Ely.by, and LittleSkin.
 
-### `skinlayers.json`
-
-`skinlayers.json` controls 3D skin layers behavior.
-
-* Flat skin layer toggles
-* 3D skin layer settings
-* Per-part 3D enable flags
-* Render distance and voxel size settings
+The `skinlayers` and `skinlayers3D` categories control flat overlay toggles, 3D skin layer toggles, per-part 3D enable flags, render distance, and voxel sizing.
 
 ### `accounts.db`
 

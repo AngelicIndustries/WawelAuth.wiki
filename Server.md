@@ -48,7 +48,7 @@ If your local Wawel Auth provider serves skins or capes, the domain used for tho
 
 ## `meta`
 
-`meta` contains public-facing metadata used by Wawel Auth when presenting the server to users and tools. It controls the displayed implementation name, optional homepage link, optional registration link, and the public description shown on the bundled website. It also contributes metadata to the Yggdrasil API root response. The available fields are `implementationName`, `serverHomepage`, `serverRegister`, and `publicDescription`. `implementationVersion` is taken from the mod version.
+`meta` contains public-facing metadata used by Wawel Auth when presenting the server to users and tools. It controls the optional homepage link, optional registration link, and the public description shown on the bundled website. It also contributes metadata to the Yggdrasil API root response. The configurable fields are `serverHomepage`, `serverRegister`, and `publicDescription`.
 
 ## `features`
 
@@ -70,7 +70,7 @@ Different texture size and dimension related settings. Contains the following fi
 * `maxSkinWidth`, `maxSkinHeight`
 * `maxCapeWidth`, `maxCapeHeight`
 * `maxFileSizeBytes` (handles skins, non-animated capes, and elytras)
-* `allowElytra` (this is currently not implemented)
+* `allowElytra` (enables elytra texture uploads and profile publication)
 * `allowAnimatedCapes`
 * `maxCapeFrameCount`
 * `maxAnimatedCapeFileSizeBytes`
@@ -119,8 +119,10 @@ When the local provider runs for the first time, Wawel Auth generates an RSA-409
 Rotating the keypair affects clients. Wawel Auth clients identify a server's local provider by its public key fingerprint, not its address, so after a rotation the server shows up as a new, untrusted provider: players have to trust it again, and a fresh provider entry is created on the client while existing accounts stay bound to the old one.
 
 # Scoped Commands
-Player-list management commands that need unambiguous identity are provider-scoped with Wawel Auth: `/command player@provider`.
+Player-list management commands that need unambiguous identity are provider-scoped with Wawel Auth: `/command player@provider`. This applies to whitelist, op/deop, ban, and pardon commands.
 
-Example: `/op player@elyby`
+Examples: `/op player@elyby`, `/ban player@elyby`, `/pardon player@elyby`
+
+Plain player names only resolve when the exact matching player is online. Use `player@provider` for stable offline lookups.
 
 `local`, `localauth`, `wawelauth`, or `self` are valid local account aliases.

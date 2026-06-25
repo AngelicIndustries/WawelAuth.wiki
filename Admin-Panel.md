@@ -34,18 +34,19 @@ Same-port HTTPS uses a self-signed certificate generated in:
 
 The browser will warn about the certificate. Verify the SHA-256 fingerprint shown by the admin page or printed in the server log before accepting it.
 
-The certificate includes hosts from `publicBaseUrl`, the effective API root, `serverAddress`, `localhost`, `127.0.0.1`, and `::1` when it is generated. If those hosts change later, delete both HTTPS certificate files and restart the server to regenerate them.
+The certificate includes hosts from `publicBaseUrl`, the effective API root, `serverAddress`, `localhost`, `127.0.0.1`, and `::1` when it is generated. If those SAN entries become stale after configuration changes, startup shows an FML confirmation prompt. Confirming backs up the existing HTTPS certificate files under `config/wawelauth/data/https-certificate-backups/` and regenerates the self-signed certificate with the existing HTTPS private key. Cancelling aborts server startup. Headless setups can answer the prompt with `-Dfml.queryResult=confirm` or `-Dfml.queryResult=cancel`.
 
 ## Management capabilities
 
 The admin UI can manage:
 * Local Wawel Auth users and profiles
+* Profile UUID changes, including setting a profile to its offline UUID
 * Password resets
 * Texture resets
 * Invites
-* Fallback-provider profile resolution
-* Whitelist entries
-* Op entries
+* Provider-aware profile resolution
+* Provider-aware whitelist entries using provider + username resolution
+* Provider-aware op entries using provider + username resolution
 * `server.json`
 * `server.properties`
 

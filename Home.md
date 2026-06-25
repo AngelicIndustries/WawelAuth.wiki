@@ -18,9 +18,11 @@ Wawel Auth can be installed on the server, client, or both.
 * FentLib [required]
 * ModularUI2 [required on client]
 
+Each release also includes a `nodep` jar. It does not ship `sqlite-jdbc` or Bouncy Castle, and relies on FalsePatternLib to supply them.
+
 ### Articles
 
 * [Client setup and configuration](Client)
 * [Server setup and configuration](Server)
 * [Auth providers](Providers)
-
+* [Compatibility](Compatibility)

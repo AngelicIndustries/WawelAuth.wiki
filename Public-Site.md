@@ -29,7 +29,7 @@ It displays:
 * Server name and MOTD
 * Public description
 * Player count
-* Advertised server address. It can be dragged and dropped into a LWJL3ify client to add the server to the server list
+* Advertised server address. It can be dragged and dropped into a LWJGL3ify client to add the server to the server list. The drag payload uses a `wawelauth-server://` URI.
 * Registration policy
 * Local auth API root
 * Configured fallback providers

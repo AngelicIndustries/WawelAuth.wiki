@@ -29,7 +29,7 @@ If local auth is enabled, it is checked first. If that does not resolve the play
 ```
 
 ### Field meanings
-* `name`: Provider identifier used by server commands such as `/whitelist add player@provider` and `/op player@provider`. It should be unique and should not contain spaces.
+* `name`: Provider identifier used by provider-scoped server commands such as `/whitelist add player@provider`, `/op player@provider`, `/ban player@provider`, and `/pardon player@provider`. It should be unique and should not contain spaces.
 * `sessionServerUrl`: Used for hasJoined checks and profile lookups.
 * `accountUrl`: Provider's auth server URL. Wawel Auth uses it when advertising accepted providers to Wawel Auth clients, and as a fallback source when deriving provider metadata.
 * `servicesUrl`: Provider's services/API base. Relevant for "richer" authlib-injector compatible providers.
