@@ -35,7 +35,7 @@ Remote built-in provider definitions are seeded to `default-providers/*.json` in
 
 Microsoft only supports OAuth login. Ely.by and LittleSkin support username/password login, and OAuth as well.
 
-<img width="611" height="472" alt="image" src="https://github.com/user-attachments/assets/3e4ec6d9-22e0-4bc6-89b0-f44db3abde44" />
+<img width="305" height="236" alt="image" src="https://github.com/user-attachments/assets/3e4ec6d9-22e0-4bc6-89b0-f44db3abde44" />
 
 Any Yggdrasil / authlib-injector provider can also be added manually by URL.
 
