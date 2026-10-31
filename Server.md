@@ -126,3 +126,10 @@ Examples: `/op player@elyby`, `/ban player@elyby`, `/pardon player@elyby`
 Plain player names only resolve when the exact matching player is online. Use `player@provider` for stable offline lookups.
 
 `local`, `localauth`, `wawelauth`, or `self` are valid local account aliases.
+
+# Player heads
+A player head given only its owner's name, such as `/give @p skull 1 3 {SkullOwner:"steve"}`, finds its owner like other plain names: one of the server's players, online or recently seen. It is never looked up at Mojang, where the same name may belong to someone else.
+
+`name@provider` picks a player at one of the server's providers, for example `{SkullOwner:"steve@elyby"}`. The lookup runs in the background, and the head updates once the provider answers.
+
+A name the server does not know stays a name; Wawel Auth clients then look it up with their trusted providers.

@@ -1,11 +1,8 @@
-The Wawel Auth client module provides account management, per-server account binding, and client-side skin rendering improvements.
-List of the latter:
-* Modern skin format support
-* HD skin/cape support
-* Animated cape support (exclusively for Wawel Auth local accounts)
-* 3D Skin Layers
+The Wawel Auth client module provides account management, per-server account binding, and skins for every player from their own provider:
+* Modern 64x64 and HD skins and capes
+* Animated capes (exclusively for Wawel Auth local accounts)
 
-It allows to keep multiple accounts, connect to multiple auth providers simultaneously, and render modern skins, animated capes, and 3D skin layers.
+It allows to keep multiple accounts and connect to multiple auth providers simultaneously. Drawing skins in the modern format, with slim arms and 3D skin layers, is left to a skin renderer such as Salamander; see [Skin rendering](Skin-Rendering).
 
 <img width="850" height="546" alt="image" src="https://github.com/user-attachments/assets/8cef9bf4-7940-48ea-88d2-bca3b671768e" />
 
@@ -112,7 +109,7 @@ The `disable*` fields are regex lists matched against provider name or API root.
 
 `disableCredentials` hides the credential management button for matching providers. By default it matches Mojang, Ely.by, and LittleSkin.
 
-The `skinlayers` and `skinlayers3D` categories control flat overlay toggles, 3D skin layer toggles, per-part 3D enable flags, render distance, and voxel sizing.
+The skin layer settings moved to Salamander's config, `config/salamander/salamander.cfg`. Salamander carries Wawel Auth's old `skinlayers3d` settings over once.
 
 ### `accounts.db`
 

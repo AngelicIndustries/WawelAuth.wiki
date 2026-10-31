@@ -1,5 +1,9 @@
 # Compatibility
 
+## Skin renderers
+
+Wawel Auth supplies skins; drawing them in the modern format is up to a skin renderer: Salamander, SimpleSkinBackport, or Ears. See [Skin rendering](Skin-Rendering) for what each combination draws.
+
 ## authlib-injector
 
 Wawel Auth has explicit client-side compatibility for authlib-injector: launcher session import and correct skin resolution.
@@ -19,3 +23,11 @@ Server Utilities player head icons and tab-list skin cache use Wawel Auth's prov
 When Better Questing is present, Wawel Auth makes Better Questing player target resolution provider-aware. Better Questing admin commands, copy-progress commands, and party invite/kick flows can resolve `player@provider`, with provider-qualified tab completion where applicable.
 
 Better Questing name and party sync packets include provider identity metadata so clients can distinguish players that come from different auth providers.
+
+## ArmoredArms
+
+ArmoredArms 1.3.9 ships its own Wawel Auth integration, written for an older Wawel Auth, which fails when armor is equipped. Wawel Auth turns it off, so ArmoredArms draws the first-person arm with its regular player renderer, where Salamander adds the sleeve.
+
+## Model Citizens
+
+Model Citizens figures are given a player's name. Wawel Auth finds that player like other plain names, so figures show the skin of the server's player, and Salamander draws them in the modern format.

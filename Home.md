@@ -7,7 +7,7 @@ Wawel Auth is a Minecraft `1.7.10` Forge mod that combines:
 * A client-side account manager for multiple authentication providers.
 * A server-side Yggdrasil-compatible auth/session/profile/skin service.
 * Allowing to enable any Yggdrasil-compatible provider on the server.
-* Client rendering improvements for modern skins, HD skins, animated capes, and 3D skin layers.
+* Skins and capes for every player from their own provider, HD skins and animated capes included. A skin renderer such as Salamander draws them in the modern format; see [Skin rendering](Skin-Rendering).
 * A server admin web UI and a customizable public server landing page.
 
 Wawel Auth can be installed on the server, client, or both.
@@ -15,14 +15,15 @@ Wawel Auth can be installed on the server, client, or both.
 ### Dependencies
 
 * UniMixins [required]
-* FentLib [required]
+* AngelLib [required]
 * ModularUI2 [required on client]
 
-Each release also includes a `nodep` jar. It does not ship `sqlite-jdbc` or Bouncy Castle, and relies on FalsePatternLib to supply them.
+Each release also includes `slim` jars. They do not ship `sqlite-jdbc` or Bouncy Castle and download them at startup instead.
 
 ### Articles
 
 * [Client setup and configuration](Client)
 * [Server setup and configuration](Server)
 * [Auth providers](Providers)
+* [Skin rendering](Skin-Rendering)
 * [Compatibility](Compatibility)
