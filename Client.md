@@ -2,12 +2,15 @@ The Wawel Auth client module provides account management, per-server account bin
 * Modern 64x64 and HD skins and capes
 * Animated capes (exclusively for Wawel Auth local accounts)
 
-It allows to keep multiple accounts and connect to multiple auth providers simultaneously. Drawing skins in the modern format, with slim arms and 3D skin layers, is left to a skin renderer such as Salamander; see [Skin rendering](Skin-Rendering).
+It allows to keep multiple accounts and connect to multiple auth providers simultaneously.
+
+> [!NOTE]
+> Wawel Auth no longer handles modern skin rendering, such as slim arms, outer skin layers on the body and limbs, or 3D skin layers. For a better experience, use it alongside SimpleSkinBackport, Ears, or Salamander. See [Skin rendering](Skin-Rendering).
 
 <img width="850" height="546" alt="image" src="https://github.com/user-attachments/assets/8cef9bf4-7940-48ea-88d2-bca3b671768e" />
 
 > [!NOTE]
-> Besides UniMixins and FentLib, client Wawel Auth also depends on ModularUI2.
+> Besides UniMixins and AngelLib, client Wawel Auth also depends on ModularUI2.
 
 <img width="109" height="49" alt="image" src="https://github.com/user-attachments/assets/e7b51fcb-7b98-4e16-b106-b621cd234275" />
 The account manager can be opened from the `Auth` button in the multiplayer screen. A keybind is also available, but is unbound by default.
