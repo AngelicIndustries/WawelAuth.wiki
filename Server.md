@@ -1,10 +1,12 @@
 The Wawel Auth server module allows to configure accepted auth providers, and also to self-host a provider on the local game server.
 It provides an [admin web UI](Admin-Panel) to manage Wawel Auth configuration, as well as `server.properties`. It also provides a configurable public website.
 
-The following conditions have to be met for the server module to run:
-* The server module ha to be enabled in `server.json` (`wawelAuthEnabled=true`)
+The server module is off by default, so a new server starts as a vanilla one. The following conditions have to be met for it to run:
+* The server module has to be enabled in `server.json` (`wawelAuthEnabled=true`)
 * The server must be in online mode
 * [`publicBaseUrl`](publicBaseUrl) must be configured
+
+If the module is enabled but a condition is not met, or `server.json` can't be read, the server stops before loading its world and logs why.
 
 > [!NOTE]
 > On IPv6-only hosts, add `-Djava.net.preferIPv6Addresses=true` to the server JVM arguments. Java prefers IPv4 addresses by default, so outbound requests to auth providers will fail even when the providers are reachable over IPv6.
