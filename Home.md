@@ -4,7 +4,7 @@
 
 Wawel Auth is a Minecraft `1.7.10` Forge mod that combines:
 
-* A client-side account manager for multiple authentication providers.
+* A client-side account manager for multiple authentication providers, which can take over the account the launcher started the game with.
 * A server-side Yggdrasil-compatible auth/session/profile/skin service.
 * Allowing to enable any Yggdrasil-compatible provider on the server.
 * Skins and capes for every player from their own provider, HD skins and animated capes included. Modern skin rendering (slim arms, 3D skin layers) comes from SimpleSkinBackport, Ears, or Salamander alongside it; see [Skin rendering](Skin-Rendering).

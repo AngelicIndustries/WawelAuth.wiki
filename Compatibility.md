@@ -6,9 +6,15 @@ Wawel Auth supplies skins; drawing them in the modern format is up to a skin ren
 
 ## authlib-injector
 
-Wawel Auth has explicit client-side compatibility for authlib-injector: launcher session import and correct skin resolution.
+Wawel Auth has explicit client-side compatibility for authlib-injector: launcher session import, also when the launcher gives a short provider address such as `ely.by`, and correct skin resolution.
 
 This is mainly a convenience feature. Wawel Auth already handles multiple Yggdrasil / authlib-injector-compatible providers directly, so authlib-injector is normally unnecessary on Wawel Auth clients. Server-side authlib-injector is not supported.
+
+## Ely.by's authlib
+
+Legacy Launcher and PineconeMC replace the game's authlib with Ely.by's own for Ely.by accounts. Wawel Auth detects their session for [launcher session import](Client#launcher-session-import), and reads skins itself under that authlib. Ely.by's authlib checks no signatures or skin domains, and shows an Ely.by player's skin in place of a same-named player's from another provider. Profiles without any skin, from players Wawel Auth doesn't know a provider for, still get Ely.by's skin for their name.
+
+If a player still shows an Ely.by skin after updating Wawel Auth, delete `.minecraft/assets/skins`.
 
 ## Server Utilities
 

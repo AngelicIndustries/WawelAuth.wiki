@@ -13,7 +13,7 @@ It allows to keep multiple accounts and connect to multiple auth providers simul
 > Besides UniMixins and AngelLib, client Wawel Auth also depends on ModularUI2.
 
 <img width="109" height="49" alt="image" src="https://github.com/user-attachments/assets/e7b51fcb-7b98-4e16-b106-b621cd234275" />
-The account manager can be opened from the `Auth` button in the multiplayer screen. A keybind is also available, but is unbound by default.
+The account manager can be opened from the `Auth` button in the multiplayer screen. A keybind is also available, but is unbound by default. Hovering the logo in the top right corner of its preview shows the installed Wawel Auth version.
 
 > [!TIP]
 > On modern Java, skin and cape files can be dragged and dropped.
@@ -49,17 +49,37 @@ Each provider can store any amount of accounts.
 
 ### Launcher session import
 
-On startup, Wawel Auth can detect the account supplied by the launcher and offer to import it into the account manager.
+On startup, Wawel Auth detects the account the launcher started the game with and offers to import it into the account manager. It recognizes:
+* Microsoft accounts.
+* Accounts on authlib-injector providers, as used by HMCL, PCL and similar launchers, also when the launcher gives a short address such as `ely.by` or `littleskin.cn`.
+* Ely.by accounts from launchers that ship Ely.by's own authlib, such as Legacy Launcher and PineconeMC.
 
-Imported launcher accounts only contain the current launcher access token. They cannot be refreshed by Wawel Auth because the launcher does not provide a refresh token to the mod. When the launcher issues a new usable session later, Wawel Auth can re-sync the imported account from that session.
+The account's provider has to be one of the configured providers. The built-in Microsoft, Ely.by and LittleSkin providers are always there.
+
+After an import, a toast with the account's face slides in at the top right. Clicking it opens the account manager on that account.
+
+An imported account uses the launcher's own session. Wawel Auth never refreshes or ends that session, so the launcher stays signed in, also when the account is removed from Wawel Auth. When the session expires, the next start from the launcher brings a fresh one. An account signed into in Wawel Auth itself is never replaced by the launcher's session.
 
 Choosing `Don't ask again` for a detected launcher account stores that suppression in `launcher_import_suppression.json`.
+
+To import without asking, for example in a modpack for players who shouldn't have to deal with Wawel Auth, set `importWithoutAsking` in [`wawelauth.cfg`](#configwawelauthwawelauthcfg).
+
+> [!NOTE]
+> The CurseForge build can't import launcher sessions, because CurseForge doesn't allow it.
 
 ## Per-server account bindings
 
 Wawel Auth can remember which account should be used for a specific multiplayer server entry.
 
-These bindings are stored with the server entry itself, so different servers can automatically use different accounts. If no explicit binding exists and the server advertises exactly one matching provider among the saved accounts, Wawel Auth will auto-choose that account for that connection without saving a permanent binding.
+These bindings are stored with the server entry itself, so different servers can automatically use different accounts.
+
+If a server has no account bound, Wawel Auth picks one for that connection, without saving a binding:
+* the account the launcher started the game with, when the server accepts it or doesn't run Wawel Auth;
+* otherwise the only saved account the server accepts.
+
+The server list shows that account's face, faded, next to the castle icon, and hovering it tells which of the two applied. If neither applies, bind an account before joining.
+
+Singleplayer works the same way: the `Account` button in the world list picks the account for singleplayer worlds, and without a choice, worlds use the account the launcher started the game with, shown faded next to the button.
 
 Stale bindings are cleaned automatically if the linked account no longer exists.
 
@@ -111,6 +131,9 @@ The `client` category controls account manager provider defaults and cosmetic pr
 The `disable*` fields are regex lists matched against provider name or API root. They are meant to hide provider actions that are known not to work cleanly. These are cosmetic UI restrictions, not hard security rules.
 
 `disableCredentials` hides the credential management button for matching providers. By default it matches Mojang, Ely.by, and LittleSkin.
+
+The `launcherimport` category has one option:
+* `importWithoutAsking`: add the account the launcher started the game with without asking (default `false`). For modpacks: players then join servers that accept that account, such as a Microsoft or Ely.by account, without opening Wawel Auth. Not present in the CurseForge build.
 
 The skin layer settings moved to Salamander's config, `config/salamander/salamander.cfg`. Salamander carries Wawel Auth's old `skinlayers3d` settings over once.
 
