@@ -29,7 +29,7 @@ Built-in providers available by default:
 * Offline
 
 These entries cannot be removed from the account manager, but a proxy can be configured for each of them.
-Remote built-in provider definitions are seeded to `default-providers/*.json` in the active client data config directory (`microsoft.json`, `elyby.json`, `littleskin.json`). With shared client data enabled, this directory is shared between instances. If `local.json` sets `useOsConfigDir=false`, it lives under `config/wawelauth/default-providers/` instead. Edit those files and restart the client to change auth/session/services endpoints, Microsoft login endpoints, skin domains, or provider public keys. This is mainly useful if a future provider-side endpoint change needs to be handled before a Wawel Auth update is available.
+Remote built-in provider definitions are seeded to `default-providers/*.json` in the active client data config directory (`microsoft.json`, `elyby.json`, `littleskin.json`). With shared client data enabled, this directory is shared between instances. If `local.json` sets `useOsConfigDir=false`, it lives under `config/wawelauth/default-providers/` instead. Edit those files and restart the client to change auth/session/services endpoints, Microsoft login endpoints, skin domains, or provider public keys. This is mainly useful if a future provider-side endpoint change needs to be handled before a Wawel Auth update is available. Edited files are kept; files nobody edited are replaced when a Wawel Auth update ships a newer version of them. To go back to the shipped version, delete the file and restart.
 
 <img width="850" height="546" alt="image" src="https://github.com/user-attachments/assets/54e27726-0368-4cdf-a3ef-6206043f6eb2" />
 
