@@ -91,7 +91,7 @@ To bind an account to a server, manage local accounts (if applicable), or set a 
 
 ## Singleplayer worlds and LAN
 
-Each world in the world list has a face at its right edge: the account the world is played with, solid when the world has its own, and faded otherwise, when the world uses the account the launcher started the game with (or a singleplayer default chosen with the `Account` button older versions had). Clicking the face opens the world's account picker; shift-clicking the face of the world's own account drops it. Each account keeps its own inventory and position in a world.
+Each world in the world list has a face at its right edge: the account the world is played with, its own if it has one, otherwise the account the launcher started the game with (or a singleplayer default chosen with the `Account` button older versions had). Clicking the face opens the world's account picker; shift-clicking the face of the world's own account drops it. Shift-clicking the face of a world that uses the old singleplayer default makes that world stop using it, and play as the account the launcher started the game with; other worlds keep the default. The world creation screen has the same face beside the world name, for the account a new world starts with. Each account keeps its own inventory and position in a world.
 
 Wawel Auth's logo at the top right of the world list opens the account manager, as in the server list.
 
@@ -99,14 +99,21 @@ A world's own account is stored in the world's folder (`saves/<world>/wawelauth/
 
 When a world is opened to LAN (or shared through a relay such as e4mc), Wawel Auth checks joining players with its providers, the way a Wawel Auth server checks them with its fallback providers, and tells every player which provider each player is from, so everyone sees everyone's skins. No web API or port forwarding is involved.
 
-`LAN Access...` in the world's account picker lists the providers:
+`LAN Access...` in the world's account picker and on the Open to LAN screen lists the providers:
 * the providers Wawel Auth ships, and those a pack adds to `default-providers`, start ticked;
-* providers a player added start unticked;
-* the provider of the world's account is always ticked.
+* providers a player added start unticked.
+
+The host isn't checked, since they join through the game itself, so they can refuse players of their own provider.
 
 Players none of the ticked providers verifies are turned away, with a message listing the providers the world takes. Ticking `Allow offline players` lets them in the way vanilla LAN worlds do: as offline players, without their skin, and as a separate player from their real account. A player with the same name or account as one already playing is always turned away.
 
 The LAN world also answers the server list's ping as a Wawel Auth server, so a world added to the server list (as e4mc's address is) shows the castle and picks an accepted account like a server does.
+
+Once the world is open, the pause menu's `Open to LAN` button becomes `Manage LAN`:
+* the port, and e4mc's address with a button to copy it;
+* the game mode and cheats of players who join from then on. Players keep what they joined with: commands go to players who join while cheats are on, until they leave;
+* `LAN Access...`;
+* `Stop LAN World`, which sends joined players back with a message, ends e4mc's session and closes the world to LAN. It can be opened again.
 
 By default, accounts and most of the client configuration live in a folder outside of the Minecraft installation, shared between all instances. The shared folder can be opened with the folder button at the bottom left of the account manager's player preview.
 
